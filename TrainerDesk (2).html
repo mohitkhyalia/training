@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainerDesk"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>TrainerDesk</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--bd:#e5e5ea;--ac:#0a84ff;--pt:#0a84ff;--g1:#8b5cf6;--g2:#f59e0b;--ab:#ef4444;--ok:#22c55e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111113;--card:#1c1c1f;--tx:#f5f5f7;--mu:#9a9aa1;--bd:#2c2c30;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}button{touch-action:manipulation}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}body{margin:0;font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+nav{width:210px;padding:20px 12px;border-right:1px solid var(--bd);background:var(--card);position:sticky;top:0;height:100vh;flex-shrink:0}
+nav h1{font-size:18px;margin:0 8px 18px}nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:10px 12px;border-radius:10px;font:inherit;cursor:pointer;margin-bottom:2px}
+nav button.on{background:var(--ac);color:#fff}
+main{flex:1;padding:24px;max-width:1100px;min-width:0}
+h2{margin:0 0 16px;font-size:24px}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.top h2{margin:0;flex:1}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.grid .card b{display:block;font-size:28px;margin-top:4px}.grid .card span{color:var(--mu);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.btn{background:var(--ac);color:#fff;border:0;padding:9px 16px;border-radius:10px;cursor:pointer}.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.red{background:var(--ab)}
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+.top input,.top select{width:auto}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.row>div:first-child{flex:1;min-width:0}small,.mu{color:var(--mu)}small{display:block;font-size:12px}
+.st{border:0;border-radius:20px;padding:7px 16px;font-weight:600;cursor:pointer;min-width:100px;color:#fff}
+.st.P{background:var(--ok)}.st.A{background:var(--ab)}.st.C{background:#8e8e93}
+.mini{border:1px solid var(--bd);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sec h3{margin:0 0 4px;font-size:15px}
+.chip{display:inline-block;border:1px solid var(--bd);border-radius:8px;padding:6px 11px;margin:0 4px 6px 0;cursor:pointer;background:none}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;margin-right:4px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd)}th{font-size:12px;color:var(--mu);font-weight:600}td.n,th.n{text-align:right}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .hd{text-align:center;font-size:12px;color:var(--mu);padding:4px}
+.cell{min-height:92px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:7px;cursor:pointer;font-size:11px}.cell:hover{border-color:var(--ac)}.cell.tod{border:2px solid var(--ac)}.cell.e{background:none;border:0;cursor:default}
+.cell b{font-size:14px;display:block;margin-bottom:3px}.pl{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}.pl i{font-style:normal;color:#fff;border-radius:6px;padding:1px 6px;font-weight:600}
+dialog{border:0;border-radius:16px;padding:22px;width:min(480px,94vw);background:var(--card);color:var(--tx)}dialog.side[open]{display:flex;flex-direction:column;width:min(780px,100vw);height:100vh;max-height:100vh;margin:0 0 0 auto;border-radius:16px 0 0 16px;padding-top:max(22px,env(safe-area-inset-top,0px));padding-bottom:max(22px,env(safe-area-inset-bottom,0px))}dialog.side textarea{flex:1;min-height:320px;resize:none;line-height:1.5;font-size:16px}dialog.side .r2{display:grid;grid-template-columns:2fr 1fr;gap:10px}dialog::backdrop{background:#0006}
+dialog label{display:block;font-size:12px;color:var(--mu);margin:12px 0 5px}
+.empty{text-align:center;color:var(--mu);padding:30px}
+@media(max-width:760px){input,select,textarea{font-size:16px}.st{padding:10px 14px;min-width:96px}.mini{padding:9px 12px}.chip{padding:9px 13px}body{flex-direction:column}nav{width:100%;height:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--bd)}nav h1{display:none}nav button{white-space:nowrap;width:auto}main{padding:14px}.cell{min-height:68px;padding:4px}.cell .sm{display:none}.pl i{padding:0 4px}}
+@media print{nav,.top .btn,.top select,.noprint{display:none!important}body{display:block;background:#fff;color:#000}.card{border:0}}
+</style></head><body>
+<nav id="nav"></nav><main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],KEY='trainerdesk.v1';
+let S={clients:[],att:{},batches:['Batch 1','Batch 2']},FH=null,pend=null,dirty=false,fmsg='',wt;
+const FSA='showSaveFilePicker' in window,FT=[{description:'TrainerDesk data',accept:{'application/json':['.json']}}];
+const idb=(m,v)=>new Promise(r=>{try{const q=indexedDB.open('td',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>{const s=q.result.transaction('k',m=='get'?'readonly':'readwrite').objectStore('k'),x=m=='get'?s.get('fh'):s.put(v,'fh');x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)};q.onerror=()=>r(null)}catch(e){r(null)}});
+function save(){dirty=true;bar();clearTimeout(wt);wt=setTimeout(flush,300)}
+async function flush(){if(!FH)return;try{const w=await FH.createWritable();await w.write(JSON.stringify(S));await w.close();dirty=false;fmsg=''}catch(e){fmsg='Could not write to the file. Click Reconnect.';pend=FH;FH=null}bar()}
+function fb(){if(FSA){if(FH)return`<span>📁 <b>${h(FH.name)}</b> · ${dirty?'saving…':'saved ✓'}</span>`;
+ if(pend)return`<span>📁 Data file <b>${h(pend.name)}</b> ${h(fmsg)}</span><button class="btn" onclick="reconn()">Reconnect</button><button class="btn sec" onclick="openF()">Open another</button>`;
+ return`<span class="mu">⚠️ No data file connected${dirty?' · unsaved changes':''}</span><button class="btn" onclick="newF()">Create data file</button><button class="btn sec" onclick="openF()">Open existing</button>`}
+ return`<span class="mu">${dirty?'⚠️ Unsaved changes. Save the file before closing.':'Data file'}</span><button class="btn" onclick="dlJ()">Save file</button><label class="btn sec" style="cursor:pointer">Open file<input type="file" accept=".json" hidden onchange="imp(this)"></label>`}
+const bar=()=>{const e=$('#fbar');if(e)e.innerHTML=fb()},barHtml=()=>`<div id="fbar" class="card noprint" style="padding:10px 14px;margin-bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${fb()}</div>`;
+async function attach(hd){try{const t=await(await hd.getFile()).text();if(t.trim()){const d=JSON.parse(t);if(!d.clients)throw 0;if(S.clients.length&&!confirm('Replace the data currently open with this file’s data?'))return;S={clients:d.clients,att:d.att||{},batches:d.batches||['Batch 1','Batch 2']}}}catch(e){return alert('That is not a valid TrainerDesk data file')}
+ FH=hd;pend=null;await idb('put',hd);try{localStorage.removeItem(KEY)}catch(e){}dirty=true;await flush();render()}
+async function newF(){try{await attach(await showSaveFilePicker({suggestedName:'trainerdesk-data.json',types:FT}))}catch(e){}}
+async function openF(){try{const[x]=await showOpenFilePicker({types:FT});await attach(x)}catch(e){}}
+async function reconn(){try{if(await pend.requestPermission({mode:'readwrite'})=='granted')await attach(pend)}catch(e){}}
+function dlJ(){dl('trainerdesk-data.json',JSON.stringify(S),'application/json');dirty=false;bar()}
+async function init(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.clients&&o.clients.length){S=o;dirty=true}}catch(e){}
+ if(FSA){const x=await idb('get');if(x){pend=x;try{if(await x.queryPermission({mode:'readwrite'})=='granted'){S={clients:[],att:{},batches:S.batches};await attach(x)}}catch(e){}}}render()}
+addEventListener('beforeunload',e=>{if(dirty&&!FH){e.preventDefault();e.returnValue=''}});
+const z=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),
+parse=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},today=()=>iso(new Date()),
+h=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+GN=g=>g==0?'Personal':S.batches[g-1],col=g=>['var(--pt)','var(--g1)','var(--g2)'][g],
+dstr=d=>parse(d).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+mlab=m=>m.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),
+shift=(d,n)=>{const x=parse(d);x.setDate(x.getDate()+n);return iso(x)};
+let view='dash',mo=new Date(new Date().getFullYear(),new Date().getMonth(),1),selD=today(),q='',gf=0;
+const lastS=c=>c.sched[c.sched.length-1],isAct=c=>!(c.off.length&&!c.off[c.off.length-1].to);
+function isOn(c,d){if(d<c.joined)return null;for(const o of c.off)if(d>=o.from&&(!o.to||d<o.to))return null;let v=null;for(const x of c.sched)if(x.from<=d)v=x;return v&&v.days.includes(parse(d).getDay())?v:null}
+function dayList(d){const r=[];for(const c of S.clients){const v=isOn(c,d);if(v)r.push({c,g:v.type=='P'?0:+v.batch,st:S.att[d+'|'+c.id]||'P'})}return r.sort((a,b)=>a.c.name.localeCompare(b.c.name))}
+function stats(d){const L=dayList(d),o={n:L.length,P:0,A:0,C:0,g:[0,0,0],gn:[0,0,0],gA:[0,0,0]};L.forEach(x=>{o[x.st]++;o.gn[x.g]++;if(x.st=='P')o.g[x.g]++;if(x.st=='A')o.gA[x.g]++});return o}
+const mdays=m=>Array.from({length:new Date(m.getFullYear(),m.getMonth()+1,0).getDate()},(_,i)=>iso(new Date(m.getFullYear(),m.getMonth(),i+1)));
+function mstats(m){const T=today(),rows={},tot={n:0,P:0,A:0,C:0,U:0,g:[0,1,2].map(()=>({n:0,P:0,A:0}))};
+ mdays(m).forEach(d=>dayList(d).forEach(x=>{const r=rows[x.c.id+'|'+x.g]||(rows[x.c.id+'|'+x.g]={c:x.c,g:x.g,n:0,P:0,A:0,C:0,U:0});r.g=x.g;r.n++;tot.n++;tot.g[x.g].n++;
+ let k=x.st;if(k=='P'&&d>T)k='U';r[k]++;tot[k]++;if(k=='P'||k=='A')tot.g[x.g][k]++}));
+ return{rows:Object.values(rows).sort((a,b)=>a.c.name.localeCompare(b.c.name)),tot}}
+const daysTxt=c=>{const d=lastS(c).days;return[1,2,3,4,5,6,0].filter(x=>d.includes(x)).map(x=>DN[x]).join(' · ')};
+const grpTag=g=>`<span class="tag" style="background:${col(g)}">${h(GN(g))}</span>`;
+const tabs=()=>`<div class="noprint" style="margin-bottom:14px">${[0,1,2].map(g=>`<button class="chip ${gf==g?'on':''}" style="${gf==g?`background:${col(g)};border-color:${col(g)}`:''}" onclick="gf=${g};render()">${h(GN(g))}</button>`).join('')}</div>`;
+const NAV=[['dash','Dashboard'],['clients','Clients'],['att','Daily Attendance'],['cal','Monthly Calendar'],['rep','Monthly Reports'],['prog','Progress'],['plans','Workout Plans'],['set','Settings']];
+function go(v,d){view=v;if(d)selD=d;q='';render()}
+function render(){$('#nav').innerHTML='<h1>🏋️ TrainerDesk</h1>'+NAV.map(n=>`<button class="${view==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');$('#main').innerHTML=barHtml()+V[view]();window.scrollTo(0,0)}
+const mnav=()=>`<button class="btn sec" onclick="mv(-1)">‹</button><b style="min-width:130px;text-align:center">${mlab(mo)}</b><button class="btn sec" onclick="mv(1)">›</button>`;
+function mv(n){mo=new Date(mo.getFullYear(),mo.getMonth()+n,1);render()}
+function sect(L,d,f){let o='';[0,1,2].forEach(g=>{const l=L.filter(x=>x.g==g);if(f&&g!=gf)return;o+=`<div class="card sec"><h3><span class="dot" style="background:${col(g)}"></span>${h(GN(g))} <span class="mu">(${l.length})</span></h3>`+(l.length?l.map(x=>`<div class="row" data-n="${h(x.c.name.toLowerCase())}"><div><b>${h(x.c.name)}</b></div><div style="display:flex;gap:6px;align-items:center"><button class="st ${x.st}" onclick="tog('${x.c.id}','${d}')">${{P:'PRESENT',A:'ABSENT',C:'CANCELLED'}[x.st]}</button><button class="mini" onclick="can('${x.c.id}','${d}')">${x.st=='C'?'Undo':'Cancel'}</button></div></div>`).join(''):'<div class="empty">No one scheduled</div>')+'</div>'});return o}
+const V={
+dash(){const d=today(),s=stats(d),L=dayList(d),act=S.clients.filter(isAct),ms=mstats(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+ const card=(t,v)=>`<div class="card"><span>${t}</span><b>${v}</b></div>`;
+ return`<h2>Dashboard</h2><div class="grid">${card('Active Clients',act.length)}${card('Personal Clients',act.filter(c=>lastS(c).type=='P').length)}${card('Group Members',act.filter(c=>lastS(c).type=='G').length)}${card("Today's Scheduled",s.n)}${card("Today's Present",s.P)}${card("Today's Absent",s.A)}${card('Sessions This Month',ms.tot.n)}</div><h3>Today · ${dstr(d)}</h3><div class="cols">${sect(L,d)}</div>`},
+clients(){return`<div class="top"><h2>Clients</h2><input id="cq" placeholder="Search clients…" value="${h(q)}" oninput="q=this.value;$('#cl').innerHTML=cl()"><button class="btn" onclick="openC()">+ Add Client</button></div>${tabs()}<div class="card" id="cl">${cl()}</div>`},
+att(){return`<div class="top"><h2>Daily Attendance</h2><button class="btn sec" onclick="selD=shift(selD,-1);render()">‹</button><input type="date" value="${selD}" onchange="selD=this.value||today();render()"><button class="btn sec" onclick="selD=shift(selD,1);render()">›</button><button class="btn sec" onclick="selD=today();render()">Today</button></div><p class="mu" style="margin-top:-6px">${dstr(selD)}</p>${tabs()}<div class="top"><input placeholder="Search…" value="${h(q)}" oninput="q=this.value;fq()" style="flex:1"></div><div class="cols" id="al">${sect(dayList(selD),selD,1)}</div>`},
+cal(){const first=(new Date(mo.getFullYear(),mo.getMonth(),1).getDay()+6)%7,T=today();
+ let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="hd">${x}</div>`).join('')+'<div class="cell e"></div>'.repeat(first);
+ mdays(mo).forEach((d,i)=>{const s=stats(d);c+=`<div class="cell ${d==T?'tod':''}" onclick="go('att','${d}')"><b>${i+1}</b>`+(s.gn[gf]?`<div class="sm mu">${s.gn[gf]} sched</div><div class="pl"><i style="background:${col(gf)}">✓${s.g[gf]}</i>${s.gA[gf]?`<i style="background:var(--ab)">✗${s.gA[gf]}</i>`:''}</div>`:'')+'</div>'});
+ return`<div class="top"><h2>Monthly Calendar</h2>${mnav()}</div>${tabs()}<p class="mu">✓ present · ✗ absent · click a date for details</p><div class="cal">${c}</div>`},
+rep(){const{rows}=mstats(mo),rr=rows.filter(r=>r.g==gf),sm=k=>rr.reduce((a,r)=>a+r[k],0),card=(t,v)=>`<div class="card"><span>${t}</span><b>${v}</b></div>`;
+ return`<div class="top"><h2>Monthly Reports</h2>${mnav()}<button class="btn sec" onclick="csv()">Export Excel</button><button class="btn sec" onclick="window.print()">Export PDF</button></div>${tabs()}<div class="grid">${card('Total Sessions',sm('n'))}${card('Attended',sm('P'))}${card('Absences',sm('A'))}${card('Cancelled',sm('C'))}${card('Upcoming',sm('U'))}</div>
+ <div class="card" style="overflow-x:auto"><h3>${h(GN(gf))} · ${mlab(mo)}</h3><table><tr><th>Client</th><th class="n">Scheduled</th><th class="n">Present</th><th class="n">Absent</th><th class="n">Cancelled</th><th class="n">Upcoming</th></tr>${rr.map(r=>`<tr><td>${h(r.c.name)}</td><td class="n">${r.n}</td><td class="n">${r.P}</td><td class="n">${r.A}</td><td class="n">${r.C}</td><td class="n">${r.U}</td></tr>`).join('')||'<tr><td colspan=6 class="empty">No sessions this month</td></tr>'}</table></div>`},
+set(){return`<h2>Settings</h2><div class="card" style="margin-bottom:14px"><h3>Batch names</h3><div style="display:flex;gap:10px"><input value="${h(S.batches[0])}" onchange="S.batches[0]=this.value||'Batch 1';save()"><input value="${h(S.batches[1])}" onchange="S.batches[1]=this.value||'Batch 2';save()"></div></div>
+ <div class="card"><h3>Backup</h3><p class="mu">Your data is saved in your JSON data file (see the bar at the top). Use these to save a copy or load another file.</p><button class="btn" onclick="bk()">Export backup</button> <label class="btn sec" style="display:inline-block;cursor:pointer">Import backup<input type="file" accept=".json" hidden onchange="imp(this)"></label> <button class="btn red" onclick="if(confirm('Delete ALL data?')){S={clients:[],att:{},batches:['Batch 1','Batch 2']};save();render()}">Erase all data</button></div>`}};
+
+const grpOf=c=>lastS(c).type=='P'?0:+lastS(c).batch,byN=(a,b)=>a.name.localeCompare(b.name);
+const MT={w:['Weight','kg'],hp:['Hips','cm'],wa:['Waist','cm'],ch:['Chest','cm'],th:['Thighs','cm'],ca:['Calves','cm'],ar:['Arms','cm'],bf:['Body fat','%']};
+let pc,pm='w',wc;
+const sel=(l,v,fn)=>`<select onchange="${fn}=this.value;render()">${l.map(c=>`<option value="${c.id}" ${c.id==v?'selected':''}>${h(c.name)}</option>`).join('')}</select>`;
+function chart(c){const M=MT[pm],pts=(c.prog||[]).filter(p=>p[pm]!=null);
+ if(!pts.length)return`<div class="empty">No ${M[0].toLowerCase()} entries yet</div>`;
+ const W=640,H=240,L=44,R=16,T=16,B=30,v=pts.map(p=>p[pm]),t=pts.map(p=>+parse(p.d));let lo=Math.min(...v),hi=Math.max(...v);if(lo==hi){lo-=1;hi+=1}const pd=(hi-lo)*.2;lo-=pd;hi+=pd;
+ const X=i=>L+(t[t.length-1]==t[0]?(W-L-R)/2:(t[i]-t[0])/(t[t.length-1]-t[0])*(W-L-R)),Y=y=>T+(hi-y)/(hi-lo)*(H-T-B),co=col(grpOf(c)),
+ ln=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p[pm]).toFixed(1)).join(' '),dv=(v[v.length-1]-v[0]).toFixed(1);
+ return`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px"><b>${M[0]}</b><span class="mu">Latest ${v[v.length-1]} ${M[1]} · change ${dv>0?'+':''}${dv} ${M[1]}</span></div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`+[lo,(lo+hi)/2,hi].map(y=>`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" style="stroke:var(--bd)"/><text x="${L-6}" y="${Y(y)+4}" text-anchor="end" font-size="11" style="fill:var(--mu)">${y.toFixed(1)}</text>`).join('')+`<polyline points="${ln}" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:${co}"/>`+pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[pm])}" r="4" style="fill:${co}"/>`).join('')+`<text x="${L}" y="${H-8}" font-size="11" style="fill:var(--mu)">${pts[0].d}</text><text x="${W-R}" y="${H-8}" text-anchor="end" font-size="11" style="fill:var(--mu)">${pts[pts.length-1].d}</text></svg>`}
+const hist=c=>(c.prog||[]).length?`<table><tr><th>Date</th>${Object.keys(MT).map(k=>`<th class="n">${MT[k][0]}</th>`).join('')}<th></th></tr>${[...c.prog].reverse().map(p=>`<tr><td>${p.d}</td>${Object.keys(MT).map(k=>`<td class="n">${p[k]??'–'}</td>`).join('')}<td class="n"><button class="mini" onclick="delP('${p.d}')">✕</button></td></tr>`).join('')}</table>`:'<div class="empty">No entries yet</div>';
+V.prog=()=>{const l=S.clients.filter(c=>grpOf(c)==gf).sort(byN);if(!l.find(c=>c.id==pc))pc=l[0]&&l[0].id;const c=l.find(x=>x.id==pc),K=Object.keys(MT);
+ return`<h2>Progress</h2>${tabs()}`+(!c?'<div class="card empty">No clients in this group yet.</div>':`<div class="top">${sel(l,pc,'pc')}</div><div style="margin-bottom:12px">${K.map(k=>`<button class="chip ${pm==k?'on':''}" onclick="pm='${k}';render()">${MT[k][0]}</button>`).join('')}</div><div class="card">${chart(c)}</div><div class="card" style="margin-top:12px"><h3>Add measurement</h3><div class="grid" style="margin-bottom:0"><input type="date" id="pd" value="${today()}">${K.map(k=>`<input id="p_${k}" type="number" step="0.1" placeholder="${MT[k][0]} (${MT[k][1]})">`).join('')}</div><button class="btn" style="margin-top:10px" onclick="addP()">Save entry</button></div><div class="card" style="margin-top:12px;overflow-x:auto"><h3>History</h3>${hist(c)}</div>`)};
+function addP(){const c=S.clients.find(x=>x.id==pc),d=$('#pd').value||today(),o=(c.prog||[]).find(p=>p.d==d)||{},e={d};let any=0;for(const k in MT){const v=parseFloat($('#p_'+k).value);e[k]=isNaN(v)?(o[k]??null):v;if(e[k]!=null)any=1}
+ if(!any)return alert('Enter at least one value');c.prog=(c.prog||[]).filter(p=>p.d!=d);c.prog.push(e);c.prog.sort((a,b)=>a.d<b.d?-1:1);save();render()}
+function delP(d){const c=S.clients.find(x=>x.id==pc);c.prog=c.prog.filter(p=>p.d!=d);save();render()}
+const dd=(a,b)=>Math.round((parse(a)-parse(b))/864e5),pEnd=p=>shift(p.from,p.wk*7);
+const pBtn=id=>`<button class="mini" onclick="openPl('${id}')">Edit</button> <button class="mini" onclick="delPl('${id}')">Delete</button>`;
+V.plans=()=>{const l=S.clients.filter(c=>grpOf(c)==0).sort(byN);if(!l.find(c=>c.id==wc))wc=l[0]&&l[0].id;const c=l.find(x=>x.id==wc);
+ if(!c)return'<h2>Workout Plans</h2><div class="card empty">Add a Personal client to create workout plans.</div>';
+ const T=today(),ps=[...(c.plans||[])].sort((a,b)=>a.from<b.from?1:-1),cur=ps.find(p=>p.from<=T)||ps[0],rest=ps.filter(p=>p!=cur);
+ let o=`<div class="top"><h2>Workout Plans</h2>${sel(l,wc,'wc')}<button class="btn" onclick="openPl()">+ New Plan</button></div>`;
+ if(!cur)return o+'<div class="card empty">No plan yet for '+h(c.name)+'. Click “New Plan”.</div>';
+ const pct=Math.max(0,Math.min(100,dd(T,cur.from)/(cur.wk*7)*100)),st=T<cur.from?'Starts '+cur.from:T>=pEnd(cur)?'Completed':'Week '+(Math.floor(dd(T,cur.from)/7)+1)+' of '+cur.wk;
+ o+=`<div class="card" style="border-color:var(--ac)"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag" style="background:var(--ok)">CURRENT</span><b style="flex:1;font-size:17px">${h(cur.t)}</b>${pBtn(cur.id)}</div><small>${cur.from} → ${pEnd(cur)} · ${cur.wk} week${cur.wk>1?'s':''} · ${st}</small><div style="height:6px;border-radius:4px;background:var(--bd);margin:10px 0"><div style="width:${pct}%;height:100%;background:var(--ok);border-radius:4px"></div></div><div style="white-space:pre-wrap">${h(cur.nt)||'<span class="mu">No details added.</span>'}</div></div>`;
+ if(rest.length)o+=`<p class="mu" style="margin:16px 0 6px;font-size:13px">Previous &amp; upcoming plans</p>`+rest.map(p=>`<details class="card" style="padding:8px 12px;margin-bottom:5px;font-size:13px"><summary style="cursor:pointer;color:var(--mu)">${h(p.t)} · ${p.from} → ${pEnd(p)} · ${p.wk} wk${p.wk>1?'s':''}${p.from>T?' · upcoming':''}</summary><div style="white-space:pre-wrap;margin:8px 0">${h(p.nt)}</div>${pBtn(p.id)}</details>`).join('');
+ return o};
+function openPl(pid){const c=S.clients.find(x=>x.id==wc),ps=[...(c.plans||[])].sort((a,b)=>a.from<b.from?1:-1),p=pid?c.plans.find(x=>x.id==pid):null;
+ $('#dlg').className='side';$('#dlg').innerHTML=`<h3 style="margin:0">${p?'Edit':'New'} plan · ${h(c.name)}</h3><label>Plan name</label><input id="ptt" value="${h(p?p.t:'')}" placeholder="e.g. Fat loss – Phase 1"><div class="r2"><div><label>Start date</label><input type="date" id="psd" value="${p?p.from:today()}"></div><div><label>Duration (weeks)</label><input type="number" min="1" id="pwk" value="${p?p.wk:4}"></div></div><label>Plan details</label><textarea id="pnt" placeholder="Day 1 – Push: …">${h(p?p.nt:(ps[0]?ps[0].nt:''))}</textarea><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn sec" onclick="$('#dlg').close()">Cancel</button><button class="btn" onclick="svPl('${pid||''}')">Save</button></div>`;$('#dlg').showModal()}
+function svPl(pid){const c=S.clients.find(x=>x.id==wc),t=$('#ptt').value.trim();if(!t)return alert('Enter a plan name');const o={id:pid||uid(),t,from:$('#psd').value||today(),wk:Math.max(1,parseInt($('#pwk').value)||1),nt:$('#pnt').value};c.plans=c.plans||[];if(pid)c.plans=c.plans.map(x=>x.id==pid?o:x);else c.plans.push(o);save();$('#dlg').close();render()}
+function delPl(id){if(!confirm('Delete this plan?'))return;const c=S.clients.find(x=>x.id==wc);c.plans=c.plans.filter(x=>x.id!=id);save();render()}
+function cl(){const l=S.clients.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())&&(lastS(c).type=='P'?0:+lastS(c).batch)==gf).sort((a,b)=>a.name.localeCompare(b.name));
+ return l.length?l.map(c=>{const v=lastS(c),a=isAct(c);return`<div class="row" style="${a?'':'opacity:.55'}"><div><b>${h(c.name)}</b> ${grpTag(v.type=='P'?0:+v.batch)}${a?'':'<span class="tag" style="background:#8e8e93">Inactive</span>'}<small>${daysTxt(c)}${c.phone?' · '+h(c.phone):''} · joined ${c.joined}</small></div><button class="mini" onclick="openC('${c.id}')">Edit</button><button class="mini" onclick="act('${c.id}')">${a?'Deactivate':'Reactivate'}</button><button class="mini" onclick="del('${c.id}')">Delete</button></div>`}).join(''):'<div class="empty">No clients in this group yet.</div>'}
+function fq(){document.querySelectorAll('#al .row').forEach(r=>r.style.display=r.dataset.n.includes(q.toLowerCase())?'':'none')}
+function tog(id,d){const k=d+'|'+id;if((S.att[k]||'P')=='P')S.att[k]='A';else delete S.att[k];save();render()}
+function can(id,d){const k=d+'|'+id;if(S.att[k]=='C')delete S.att[k];else S.att[k]='C';save();render()}
+function act(id){const c=S.clients.find(x=>x.id==id),t=today();if(isAct(c))c.off.push({from:t,to:null});else c.off[c.off.length-1].to=t;save();render()}
+function del(id){if(!confirm('Delete this client and all their attendance records?'))return;S.clients=S.clients.filter(c=>c.id!=id);Object.keys(S.att).forEach(k=>{if(k.endsWith('|'+id))delete S.att[k]});save();render()}
+let F;
+function openC(id){const c=S.clients.find(x=>x.id==id),v=c?lastS(c):{type:'P',batch:1,days:[1,2,3,4,5]};F={id:c&&c.id,days:[...v.days]};
+ $('#dlg').className='';$('#dlg').innerHTML=`<h3 style="margin:0">${c?'Edit':'Add'} Client</h3><label>Client name</label><input id="fn" value="${h(c?c.name:'')}"><label>Contact number (optional)</label><input id="fp" value="${h(c?c.phone:'')}">
+ <label>Client type</label><select id="ft" onchange="$('#fbw').style.display=this.value=='G'?'':'none'"><option value="P" ${v.type=='P'?'selected':''}>Personal</option><option value="G" ${v.type=='G'?'selected':''}>Group</option></select>
+ <div id="fbw" style="display:${v.type=='G'?'':'none'}"><label>Batch</label><select id="fb"><option value="1" ${v.batch==1?'selected':''}>${h(S.batches[0])}</option><option value="2" ${v.batch==2?'selected':''}>${h(S.batches[1])}</option></select></div>
+ <label>Training days</label><div id="fd"></div><div><button class="mini" onclick="pre([1,2,3,4,5])">Mon–Fri</button> <button class="mini" onclick="pre([1,2,3,4,5,6])">Mon–Sat</button> <button class="mini" onclick="pre([0,1,2,3,4,5,6])">Every day</button></div>
+ <label>Joining date</label><input type="date" id="fj" value="${c?c.joined:today()}"><label>Status</label><select id="fs"><option value="A">Active</option><option value="I" ${c&&!isAct(c)?'selected':''}>Inactive</option></select>
+ ${c?'<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="fpast" style="width:auto"> Also apply schedule change to past dates</label><small>Unchecked: changes apply from today onward and history stays untouched.</small>':''}
+ <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn sec" onclick="$('#dlg').close()">Cancel</button><button class="btn" onclick="sv()">Save</button></div>`;dch();$('#dlg').showModal()}
+function dch(){$('#fd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="chip ${F.days.includes(d)?'on':''}" onclick="td(${d})">${DN[d]}</button>`).join('')}
+function td(d){F.days=F.days.includes(d)?F.days.filter(x=>x!=d):[...F.days,d];dch()}
+function pre(a){F.days=a;dch()}
+function sv(){const name=$('#fn').value.trim();if(!name)return alert('Please enter a name');if(!F.days.length)return alert('Select at least one training day');
+ const type=$('#ft').value,batch=type=='G'?+$('#fb').value:1,days=[...F.days].sort(),joined=$('#fj').value||today(),want=$('#fs').value=='A',phone=$('#fp').value.trim();let c=S.clients.find(x=>x.id==F.id);
+ if(!c){c={id:uid(),name,phone,joined,sched:[{from:'0000-00-00',days,type,batch}],off:[]};if(!want)c.off.push({from:joined,to:null});S.clients.push(c)}
+ else{c.name=name;c.phone=phone;c.joined=joined;const l=lastS(c);
+  if(l.type!=type||l.batch!=batch||l.days.join()!=days.join()){if($('#fpast').checked)c.sched=[{from:'0000-00-00',days,type,batch}];else{const t=today(),f=t>joined?t:joined,n={from:f,days,type,batch},i=c.sched.findIndex(x=>x.from==f);if(i>=0)c.sched[i]=n;else c.sched.push(n);c.sched.sort((a,b)=>a.from<b.from?-1:1)}}
+  const open=!isAct(c);if(want&&open)c.off[c.off.length-1].to=today();if(!want&&!open)c.off.push({from:today(),to:null})}
+ save();$('#dlg').close();render()}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function csv(){const rr=mstats(mo).rows.filter(r=>r.g==gf),e=t=>'"'+String(t).replace(/"/g,'""')+'"',sm=k=>rr.reduce((a,r)=>a+r[k],0);
+ dl('Report-'+GN(gf)+'-'+iso(mo).slice(0,7)+'.csv','\ufeffClient,Scheduled,Present,Absent,Cancelled,Upcoming\n'+rr.map(r=>[e(r.c.name),r.n,r.P,r.A,r.C,r.U].join(',')).join('\n')+`\n"TOTAL",${sm('n')},${sm('P')},${sm('A')},${sm('C')},${sm('U')}`,'text/csv')}
+function bk(){dl('TrainerDesk-backup-'+today()+'.json',JSON.stringify(S),'application/json')}
+function imp(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.clients)throw 0;S=d;save();render()}catch(e){alert('Invalid backup file')}})}
+init();
+</script></body></html>
